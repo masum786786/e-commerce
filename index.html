@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeans Bazar — Jeans, T-Shirts, Trousers &amp; Essentials for Men</title>
+<meta name="description" content="Jeans Bazar: men's jeans, t-shirts, half t-shirts, trousers, ganji and underwear at honest prices. COD available, free delivery over ₹999.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231b3a6b'/%3E%3Crect x='7' y='15' width='50' height='34' rx='5' fill='none' stroke='%23f59e0b' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-size='20' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EJB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="topbar">🎉 Grand Opening Sale — Extra 10% OFF with code <strong>JEANS10</strong> &nbsp;|&nbsp; Free delivery on orders over ₹999</div>
+
+<header class="header">
+  <a class="logo" href="#" aria-label="Jeans Bazar home">
+    <span class="logo-patch">JEANS<span>BAZAR</span></span>
+    <span class="logo-tag">Men's Fashion Store</span>
+  </a>
+  <div class="header-search">
+    <label class="sr-only" for="searchInput">Search products</label>
+    <input id="searchInput" type="search" placeholder="Search jeans, t-shirt, trouser, ganji…" autocomplete="off">
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">♡<span class="count" id="wishlistCount" hidden>0</span></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Open cart">🛒<span class="count" id="cartCount" hidden>0</span></button>
+  </div>
+</header>
+
+<nav class="cat-nav" aria-label="Categories" id="catNav"></nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-kicker">New Season • Up to 55% OFF</p>
+      <h1>India Ka Apna<br><span>Jeans Bazar</span></h1>
+      <p class="hero-sub">Premium jeans, t-shirts, trousers, ganji &amp; underwear — model-fit styles, honest prices, Cash on Delivery available across India.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#products">Shop Now ↓</a>
+        <button class="btn btn-ghost" data-cat-link="Jeans">Shop Jeans</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50,000+</strong><span>Happy Customers</span></div>
+        <div><strong>4.6★</strong><span>Average Rating</span></div>
+        <div><strong>COD</strong><span>Cash on Delivery</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.pexels.com/photos/7747335/pexels-photo-7747335.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Male model wearing denim jacket and jeans" fetchpriority="high">
+      <div class="hero-badge">Jeans from <strong>₹999</strong></div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Why shop with us">
+    <div>🚚<strong>Free Delivery</strong><span>On orders over ₹999</span></div>
+    <div>💵<strong>COD Available</strong><span>Pay at your doorstep</span></div>
+    <div>↩️<strong>7-Day Easy Returns</strong><span>No-questions exchange</span></div>
+    <div>🔒<strong>Secure Checkout</strong><span>Safe &amp; simple ordering</span></div>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>Shop by Category</h2>
+    <div class="cat-cards" id="catCards"></div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2 id="gridTitle">All Products</h2>
+      <div class="toolbar">
+        <label for="sortSelect">Sort</label>
+        <select id="sortSelect">
+          <option value="popular">Most Popular</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="discount">Discount</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="grid" id="productGrid"></div>
+    <p class="empty" id="emptyState" hidden>No products found. Try another search or category.</p>
+  </section>
+
+  <section class="offer-banner">
+    <h2>Use code <span>JEANS10</span> for extra 10% OFF</h2>
+    <p>Plus free delivery on orders above ₹999. Limited period offer.</p>
+    <a class="btn btn-primary" href="#products">Grab the Deal</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <span class="logo-patch small">JEANS<span>BAZAR</span></span>
+      <p>Men's everyday fashion at honest Indian prices — jeans, t-shirts, trousers and innerwear essentials.</p>
+    </div>
+    <div>
+      <h3>Categories</h3>
+      <ul id="footerCats"></ul>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="#products">Track Your Order</a></li>
+        <li><a href="#products">Returns &amp; Exchange</a></li>
+        <li><a href="#products">Size Guide</a></li>
+        <li><a href="#products">Shipping Info</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li>📍 Delhi, India</li>
+        <li>📞 +91 98765 43210</li>
+        <li>✉️ support@jeansbazar.in</li>
+        <li>🕙 Mon–Sat, 10 AM – 7 PM</li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Jeans Bazar. All rights reserved. Prices include GST.</p>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your Cart <span id="drawerCount"></span></h2>
+    <button class="close-btn" id="closeCart" aria-label="Close cart">✕</button>
+  </div>
+  <div class="free-ship" id="freeShip"></div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="coupon-row">
+      <label class="sr-only" for="couponInput">Coupon code</label>
+      <input id="couponInput" placeholder="Coupon code (try JEANS10)">
+      <button class="btn btn-outline" id="applyCoupon">Apply</button>
+    </div>
+    <p class="coupon-msg" id="couponMsg"></p>
+    <dl class="totals" id="cartTotals"></dl>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout →</button>
+    <button class="btn btn-ghost btn-block" id="continueBtn">Continue Shopping</button>
+  </div>
+</aside>
+
+<div class="modal" id="quickModal" hidden role="dialog" aria-modal="true" aria-labelledby="quickName">
+  <div class="modal-card quick-card">
+    <button class="close-btn modal-close" data-close aria-label="Close">✕</button>
+    <div class="quick-img"><img id="quickImg" alt=""></div>
+    <div class="quick-info">
+      <p class="quick-cat" id="quickCat"></p>
+      <h2 id="quickName"></h2>
+      <p class="rating" id="quickRating"></p>
+      <p class="price-row" id="quickPrice"></p>
+      <p class="quick-desc" id="quickDesc"></p>
+      <p class="field-label">Select Size</p>
+      <div class="size-pills" id="quickSizes"></div>
+      <div class="qty-row">
+        <span class="field-label">Quantity</span>
+        <div class="qty-ctrl">
+          <button id="quickMinus" aria-label="Decrease quantity">−</button>
+          <span id="quickQty">1</span>
+          <button id="quickPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="btn btn-outline" id="quickAdd">Add to Cart</button>
+        <button class="btn btn-primary" id="quickBuy">Buy Now</button>
+      </div>
+      <details class="size-chart">
+        <summary>📏 Size Chart</summary>
+        <div id="sizeChart"></div>
+      </details>
+      <p class="quick-trust">🚚 Free delivery over ₹999 &nbsp;•&nbsp; 💵 COD available &nbsp;•&nbsp; ↩️ 7-day returns</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal-card checkout-card">
+    <button class="close-btn modal-close" data-close aria-label="Close checkout">✕</button>
+    <h2 id="checkoutTitle">Checkout</h2>
+    <form id="checkoutForm" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="fName">Full Name *</label><input id="fName" required placeholder="e.g. Rahul Sharma"><small class="err"></small></div>
+        <div class="field"><label for="fPhone">Mobile Number *</label><input id="fPhone" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><small class="err"></small></div>
+        <div class="field full"><label for="fEmail">Email (optional)</label><input id="fEmail" type="email" placeholder="you@example.com"><small class="err"></small></div>
+        <div class="field full"><label for="fAddress">Full Address *</label><textarea id="fAddress" required rows="2" placeholder="House no., street, landmark"></textarea><small class="err"></small></div>
+        <div class="field"><label for="fCity">City *</label><input id="fCity" required placeholder="City"><small class="err"></small></div>
+        <div class="field"><label for="fState">State *</label><input id="fState" required placeholder="State"><small class="err"></small></div>
+        <div class="field"><label for="fPin">Pincode *</label><input id="fPin" required inputmode="numeric" maxlength="6" placeholder="6-digit pincode"><small class="err"></small></div>
+      </div>
+      <fieldset class="pay-methods">
+        <legend>Payment Method</legend>
+        <label><input type="radio" name="pay" value="Cash on Delivery" checked> 💵 Cash on Delivery <span>Pay when your order arrives</span></label>
+        <label><input type="radio" name="pay" value="UPI"> 📱 UPI <span>Pay via UPI app on confirmation</span></label>
+        <label><input type="radio" name="pay" value="Card"> 💳 Debit / Credit Card <span>Pay securely by card</span></label>
+      </fieldset>
+      <dl class="totals" id="checkoutTotals"></dl>
+      <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle">
+  <div class="modal-card success-card">
+    <div class="success-icon">✓</div>
+    <h2 id="successTitle">Order Placed!</h2>
+    <p id="successText"></p>
+    <div class="order-summary" id="orderSummary"></div>
+    <button class="btn btn-primary btn-block" data-close>Continue Shopping</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
